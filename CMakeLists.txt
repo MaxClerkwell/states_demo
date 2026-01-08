@@ -25,6 +25,30 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(CLI11)
 
+# Include directories
+include_directories(include)
+
+# Create StateEngine library
+add_library(statemachine
+    lib/StateEngine.cpp
+)
+
+target_include_directories(statemachine 
+    PUBLIC 
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+# Link libraries to statemachine
+target_link_libraries(statemachine 
+    PUBLIC 
+    Threads::Threads
+)
+
+# Compiler-specific options for library
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+    target_compile_options(statemachine PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
 # Create executable
 add_executable(${PROJECT_NAME}
     src/main.cpp
@@ -33,8 +57,8 @@ add_executable(${PROJECT_NAME}
 # Link libraries
 target_link_libraries(${PROJECT_NAME} 
     PRIVATE 
+    statemachine
     CLI11::CLI11
-    Threads::Threads
 )
 
 # Compiler-specific options
