@@ -13,14 +13,45 @@ StateEngine::StateEngine(const fs::path& basePath)
     if (!fs::exists(workDir_))
     {
         fs::create_directories(workDir_);
+        wasDirectoryCreated_ = true;
         std::cout << "[INFO] Arbeitsordner angelegt: " << workDir_ << "\n";
     }
     else
     {
+        wasDirectoryCreated_ = false;
         std::cout << "[INFO] Verwende bestehenden Ordner: " << workDir_ << "\n";
     }
 
     currentState_ = State::Idle;
+}
+
+StateEngine::~StateEngine()
+{
+    cleanup();
+}
+
+void StateEngine::cleanup()
+{
+    if (wasDirectoryCreated_ && fs::exists(workDir_))
+    {
+        try
+        {
+            // Nur entfernen wenn der Ordner leer ist
+            if (fs::is_empty(workDir_))
+            {
+                fs::remove(workDir_);
+                std::cout << "[INFO] Arbeitsordner entfernt: " << workDir_ << "\n";
+            }
+            else
+            {
+                std::cout << "[INFO] Arbeitsordner nicht leer, bleibt bestehen: " << workDir_ << "\n";
+            }
+        }
+        catch (const std::exception& e)
+        {
+            std::cerr << "[WARNUNG] Konnte Arbeitsordner nicht entfernen: " << e.what() << "\n";
+        }
+    }
 }
 
 int StateEngine::exec()
