@@ -1,0 +1,91 @@
+# Build directories
+build/
+build-*/
+out/
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+
+# IDE and editor files
+.vscode/
+.vs/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Compiled object files
+*.o
+*.obj
+*.lo
+*.slo
+*.ko
+*.elf
+
+# Precompiled headers
+*.gch
+*.pch
+
+# Compiled dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+states
+
+# Package files
+*.deb
+*.rpm
+*.dmg
+*.pkg
+
+# Coverage files
+*.gcov
+*.gcda
+*.gcno
+lcov.info
+coverage/
+
+# Valgrind files
+*.memcheck
+*.helgrind
+*.drd
+*.massif
+*.callgrind
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Project specific
+state_machine/
